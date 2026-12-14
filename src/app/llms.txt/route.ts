@@ -4,6 +4,9 @@ import { getExhibitions } from "@/lib/api/exhibitions";
 import { getFaculty } from "@/lib/api/faculty";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_NAME_EN, SITE_URL, trackLabel } from "@/lib/seo";
 
+// 정적 export: 빌드할 때 파일로 만들어 둠
+export const dynamic = "force-static";
+
 /**
  * /llms.txt — AI 검색·챗봇이 사이트 핵심 정보를 한 번에 읽을 수 있게 마크다운으로 요약 (llmstxt.org 형식)
  * 트랙·교수진·전시는 화면과 같은 데이터(API/더미)에서 생성

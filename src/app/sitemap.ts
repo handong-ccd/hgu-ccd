@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { getExhibitions } from "@/lib/api/exhibitions";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 
+// 정적 export: 빌드할 때 파일로 만들어 둠
+export const dynamic = "force-static";
+
 /** /sitemap.xml — 검색엔진에 제출하는 페이지 목록 (전시 연도 페이지는 데이터에서 자동 생성) */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const exhibitions = await getExhibitions();

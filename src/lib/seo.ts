@@ -1,7 +1,7 @@
 /**
  * SEO · GEO 공통 — 사이트 주소, 페이지 메타데이터, JSON-LD(구조화 데이터)
  *
- * 기준 도메인: SITE_URL 환경변수 → Vercel 프로덕션 주소 → https://ccd.handong.edu 순
+ * 기준 도메인: SITE_URL 환경변수 → https://design.handong.edu
  * (canonical · sitemap · robots · OG 이미지 절대 주소가 모두 이 값을 씀)
  */
 import type { Metadata } from "next";
@@ -11,10 +11,7 @@ import type { Exhibition } from "@/types/exhibition";
 import type { Faculty } from "@/types/faculty";
 
 export const SITE_URL = (
-  process.env.SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "https://ccd.handong.edu")
+  process.env.SITE_URL || "https://design.handong.edu"
 ).replace(/\/+$/, "");
 
 export const SITE_NAME = "한동대학교 콘텐츠융합디자인학부";
