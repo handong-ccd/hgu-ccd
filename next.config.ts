@@ -10,10 +10,13 @@ const remotePatterns = [process.env.API_BASE_URL, ...(process.env.IMAGE_BASE_URL
   });
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  images: { remotePatterns },
+  /**
+   * 정적 export → Cloudflare Pages (out/ 폴더를 그대로 올림)
+   * - 서버가 없어서 빌드할 때 백엔드 데이터를 받아 HTML로 굳힘. 관리자 수정은 다시 빌드해야 반영됨 (Pages Deploy Hook)
+   * - API 라우트(POST)·이미지 최적화 서버 없음
+   */
+  output: "export",
+  images: { remotePatterns, unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
