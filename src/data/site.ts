@@ -40,12 +40,13 @@ type DownloadLink = { label: string; href: string; kind: "download" | "external"
 export const DOWNLOADS: readonly DownloadLink[] = [
   // TODO: 입학안내 책자 PDF 경로로 교체 (예: /files/admission-guide.pdf)
   // { label: "입학안내 책자", href: "#", kind: "download" },
-  {
-    label: "커리큘럼 상세",
-    // 학교 홈페이지 교육과정 PDF (Figma 6:385 링크)
-    href: "https://www.handong.edu/ext/bbs/pdf.dcp?doc=/dcp/editor/files/2026-2_08_CCD.pdf",
-    kind: "external",
-  },
+  // 숨김 처리 (모바일·PC 모두) — 다시 보이게 하려면 주석 해제
+  // {
+  //   label: "커리큘럼 상세",
+  //   // 학교 홈페이지 교육과정 PDF (Figma 6:385 링크)
+  //   href: "https://www.handong.edu/ext/bbs/pdf.dcp?doc=/dcp/editor/files/2026-2_08_CCD.pdf",
+  //   kind: "external",
+  // },
 ];
 
 export const NETWORKS_HREF = "/networks";

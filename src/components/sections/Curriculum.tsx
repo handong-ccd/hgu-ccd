@@ -42,6 +42,8 @@ function ExternalIcon({ k }: { k: number }) {
 function DownloadLinks({ variant }: { variant: "desktop" | "mobile" }) {
   const desktop = variant === "desktop";
   const k = desktop ? 1 : 0.8125;
+  // 링크가 하나도 없으면 빈 줄·여백이 생기지 않게 아예 렌더링 안 함
+  if (DOWNLOADS.length === 0) return null;
   return (
     <ul className={desktop ? "hidden shrink-0 items-start gap-12 md:flex" : "flex flex-wrap items-start gap-x-5 gap-y-2 md:hidden"}>
       {DOWNLOADS.map((item) => {
