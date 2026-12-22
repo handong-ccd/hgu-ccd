@@ -22,6 +22,17 @@ export type TrackDto = {
   sort_order: number;
 };
 
+/* ───────── GET /api/site ───────── */
+
+/** 주소·SNS 링크 등 다른 키도 같이 오지만 화면에서 쓰는 소개글만 정의 */
+export type SiteDto = {
+  /** 첫 줄 = 밑줄 친 제목, 다음 줄부터 = 그 아래 문장 (줄바꿈 \n) */
+  intro_title?: string | null;
+  /** 문단은 빈 줄(\n\n)로 구분 */
+  intro_en?: string | null;
+  intro_ko?: string | null;
+};
+
 /* ───────── GET /api/banners ★ ───────── */
 
 export type BannerDto = {
