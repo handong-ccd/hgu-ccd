@@ -110,13 +110,16 @@ function toFacultyDetail(dto: FacultyDetailDto, records: FacultyRecordDto[]): Fa
       : undefined,
     contact,
     intro: opt(dto.intro),
+    introEn: opt(dto.intro_en),
     major: nonEmpty(pick("EDUCATION")),
     researchInterest: opt(dto.research_interest),
     biography: nonEmpty(pick("CAREER")),
     awards: nonEmpty(pick("AWARD")),
     patents: nonEmpty(pick("PATENT")),
     publications: nonEmpty(publications),
+    publicationsTitle: opt(dto.publications_title),
     works: nonEmpty(pick("WORK")),
+    worksTitle: opt(dto.works_title),
     extra: nonEmpty(extra),
   };
 
