@@ -1,7 +1,8 @@
-import { ADDRESS, NETWORK_GROUPS, SOCIAL_LINKS } from "@/data/site";
 import { getTracks } from "@/lib/api/curriculum";
 import { getExhibitions } from "@/lib/api/exhibitions";
 import { getFaculty } from "@/lib/api/faculty";
+import { getNetworkGroups } from "@/lib/api/links";
+import { getSiteInfo } from "@/lib/api/site";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_NAME_EN, SITE_URL, trackLabel } from "@/lib/seo";
 
 // 정적 export: 빌드할 때 파일로 만들어 둠
@@ -12,7 +13,13 @@ export const dynamic = "force-static";
  * 트랙·교수진·전시는 화면과 같은 데이터(API/더미)에서 생성
  */
 export async function GET() {
-  const [tracks, faculty, exhibitions] = await Promise.all([getTracks(), getFaculty(), getExhibitions()]);
+  const [tracks, faculty, exhibitions, site, networkGroups] = await Promise.all([
+    getTracks(),
+    getFaculty(),
+    getExhibitions(),
+    getSiteInfo(),
+    getNetworkGroups(),
+  ]);
 
   const lines: string[] = [
     `# ${SITE_NAME} (${SITE_NAME_EN})`,
@@ -22,10 +29,10 @@ export async function GET() {
     "The School of Content Convergence Design at Handong Global University (HGU CCD) cultivates Christian design leaders with global perspectives, interdisciplinary expertise, and creative problem-solving skills. The school offers two tracks: Visual Communication Design and Product Design.",
     "",
     `- 공식 사이트: ${SITE_URL}`,
-    `- 소속: 한동대학교 (Handong Global University, ${SOCIAL_LINKS.hgu})`,
-    `- 주소: ${ADDRESS.ko} (${ADDRESS.en})`,
-    `- Instagram: ${SOCIAL_LINKS.instagram}`,
-    `- YouTube: ${SOCIAL_LINKS.youtube}`,
+    `- 소속: 한동대학교 (Handong Global University, ${site.hgu})`,
+    `- 주소: ${site.address.ko} (${site.address.en})`,
+    `- Instagram: ${site.instagram}`,
+    `- YouTube: ${site.youtube}`,
     "",
     "## 트랙 및 교육과정 (Tracks & Curriculum)",
     "",
@@ -63,7 +70,7 @@ export async function GET() {
 
   lines.push("## 관련 링크 (Links)", "");
   const seen = new Set<string>();
-  for (const group of NETWORK_GROUPS) {
+  for (const group of networkGroups) {
     for (const link of group.links) {
       if (link.href === "#" || seen.has(link.href)) continue;
       seen.add(link.href);

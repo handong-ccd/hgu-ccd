@@ -5,7 +5,8 @@
  * (canonical · sitemap · robots · OG 이미지 절대 주소가 모두 이 값을 씀)
  */
 import type { Metadata } from "next";
-import { ADDRESS, SOCIAL_LINKS } from "@/data/site";
+import { SOCIAL_LINKS } from "@/data/site";
+import type { SiteInfo } from "@/lib/api/site";
 import type { Track } from "@/types/curriculum";
 import type { Exhibition } from "@/types/exhibition";
 import type { Faculty } from "@/types/faculty";
@@ -103,7 +104,7 @@ const POSTAL_ADDRESS = {
 const CAMPUS_ADDRESS = { ...POSTAL_ADDRESS, streetAddress: "한동로 558 (한동대학교)" };
 
 /** 학부(조직) + 웹사이트 — 모든 페이지 공통 (layout) */
-export function siteJsonLd() {
+export function siteJsonLd(site: SiteInfo) {
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -112,7 +113,7 @@ export function siteJsonLd() {
         "@id": HGU_ID,
         name: "한동대학교",
         alternateName: ["Handong Global University", "HGU", "한동대"],
-        url: SOCIAL_LINKS.hgu,
+        url: site.hgu,
         sameAs: [SOCIAL_LINKS.hguInstagram, SOCIAL_LINKS.hguYoutube],
       },
       {
@@ -126,8 +127,8 @@ export function siteJsonLd() {
         image: absoluteUrl("/opengraph-image.png"),
         parentOrganization: { "@id": HGU_ID },
         address: POSTAL_ADDRESS,
-        location: { "@type": "Place", name: ADDRESS.ko, address: POSTAL_ADDRESS },
-        sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.youtube],
+        location: { "@type": "Place", name: site.address.ko, address: POSTAL_ADDRESS },
+        sameAs: [site.instagram, site.youtube],
         knowsAbout: ["시각디자인", "제품디자인", "브랜드경험디자인", "UX/UI 디자인", "서비스디자인", "모빌리티디자인"],
       },
       {

@@ -4,8 +4,8 @@ import Link from "next/link";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Container } from "@/components/ui/Container";
-import { NETWORK_GROUPS } from "@/data/site";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getNetworkGroups } from "@/lib/api/links";
 import { networksJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -31,8 +31,10 @@ function NetworkLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-/** 링크 허브 — Figma PC 6:817 / 모바일 6:1619 */
-export default function NetworksPage() {
+/** 링크 허브 — Figma PC 6:817 / 모바일 6:1619. 목록은 관리자에서 수정 */
+export default async function NetworksPage() {
+  const groups = await getNetworkGroups();
+
   return (
     <>
       <JsonLd data={networksJsonLd()} />
@@ -52,16 +54,16 @@ export default function NetworksPage() {
         </div>
         <Container className="flex flex-col gap-10 pt-10 pb-10 md:pt-[60px] md:pb-[100px]">
           <h1 className="font-telegraf text-[34px] leading-none tracking-[-0.03em]">Networks</h1>
-          {NETWORK_GROUPS.map((group) => (
+          {groups.map((group, i) => (
             <section
-              key={group.title}
-              aria-label={group.title}
+              key={i}
+              aria-label={group.title || undefined}
               className="flex gap-5 border-t border-line font-telegraf text-[20px] leading-[2]"
             >
               <h2 className="w-1/2 shrink-0 md:w-[400px]">{group.title}</h2>
               <ul className="min-w-0 flex-1">
-                {group.links.map((link) => (
-                  <li key={link.label}>
+                {group.links.map((link, j) => (
+                  <li key={j}>
                     <NetworkLink {...link} />
                   </li>
                 ))}

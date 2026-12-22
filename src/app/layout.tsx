@@ -5,6 +5,7 @@ import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getSiteInfo } from "@/lib/api/site";
 import { SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME, SITE_TITLE, SITE_URL, siteJsonLd } from "@/lib/seo";
 
 /**
@@ -66,7 +67,9 @@ const FIT_DESIGN_SCRIPT = `(function(){
   window.addEventListener("load", fit);
 })();`;
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const site = await getSiteInfo();
+
   return (
     // 스크립트가 html style(--page-zoom)을 바꾸므로 hydration 경고 무시
     <html lang="ko" className="h-full antialiased" suppressHydrationWarning>
@@ -76,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         {/* 휠 스크롤을 부드럽게 (Lenis) — 동작 줄이기 설정이면 꺼짐 */}
         <SmoothScroll />
-        <JsonLd data={siteJsonLd()} />
+        <JsonLd data={siteJsonLd(site)} />
         {children}
       </body>
     </html>

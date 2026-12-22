@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
-import { ADDRESS, RELATED_LINKS } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { LogoCcd } from "@/components/ui/LogoCcd";
+import { getRelatedLinks, type SiteLink } from "@/lib/api/links";
+import { getSiteInfo } from "@/lib/api/site";
 
 
 const COPYRIGHT = "Handong Global University (c)2026";
@@ -19,11 +20,11 @@ function SchoolName({ className = "" }: { className?: string }) {
 }
 
 /** Related Links — 밑줄 링크, 새 탭 (PC 12px / 모바일 10px) */
-function RelatedLinks({ className = "" }: { className?: string }) {
+function RelatedLinks({ links, className = "" }: { links: readonly SiteLink[]; className?: string }) {
   return (
     <ul className={`font-telegraf leading-[1.2] tracking-[-0.01em] ${className}`}>
-      {RELATED_LINKS.map((item) => (
-        <li key={item.label}>
+      {links.map((item, i) => (
+        <li key={i}>
           <a
             href={item.href}
             target="_blank"
@@ -59,8 +60,10 @@ function Logos({ size, dark = false }: { size: "lg" | "sm"; dark?: boolean }) {
   );
 }
 
-/** dark: 검정 배경 — 전시 상세 페이지 (PC·모바일 모두) */
-export function Footer({ dark = false }: { dark?: boolean }) {
+/** 주소·Related Links 는 관리자에서 수정. dark: 검정 배경 — 전시 상세 페이지 (PC·모바일 모두) */
+export async function Footer({ dark = false }: { dark?: boolean }) {
+  const [{ address }, links] = await Promise.all([getSiteInfo(), getRelatedLinks()]);
+
   return (
     <footer className={`relative z-[1] ${dark ? "bg-black text-white" : "bg-white text-black"}`}>
       {/* Desktop (≥1080) */}
@@ -72,14 +75,14 @@ export function Footer({ dark = false }: { dark?: boolean }) {
             <div className="flex items-start gap-10 font-telegraf text-[12px] tracking-[-0.01em] 2xl:gap-[145px]">
               <address className="flex w-[355px] flex-col gap-3 not-italic">
                 <span className="leading-none">Address</span>
-                <span className="leading-[1.2]">{ADDRESS.en}</span>
+                <span className="leading-[1.2]">{address.en}</span>
                 <span lang="ko" className="leading-[1.4]">
-                  {ADDRESS.ko}
+                  {address.ko}
                 </span>
               </address>
               <div className="flex flex-col gap-3">
                 <span className="leading-none whitespace-nowrap">Related Links</span>
-                <RelatedLinks className="text-[12px]" />
+                <RelatedLinks links={links} className="text-[12px]" />
               </div>
               <p className="leading-none whitespace-nowrap">{COPYRIGHT}</p>
             </div>
@@ -98,13 +101,13 @@ export function Footer({ dark = false }: { dark?: boolean }) {
               <span className="text-[10px] leading-none tracking-[-0.01em]">Address</span>
               <hr className={`border-0 border-t ${dark ? "border-white" : "border-line"}`} />
               <span lang="ko" className="text-[9px] leading-[1.4] tracking-[-0.01em]">
-                {ADDRESS.ko}
+                {address.ko}
               </span>
             </address>
             <div className="flex min-w-0 flex-1 flex-col gap-1 font-telegraf">
               <span className="text-[10px] leading-none tracking-[-0.01em]">Related Links</span>
               <hr className={`border-0 border-t ${dark ? "border-white" : "border-line"}`} />
-              <RelatedLinks className="text-[10px]" />
+              <RelatedLinks links={links} className="text-[10px]" />
             </div>
           </div>
           <div className="flex items-end justify-between gap-4">
