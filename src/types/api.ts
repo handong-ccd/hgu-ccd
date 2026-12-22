@@ -109,7 +109,12 @@ export type FacultyDetailDto = FacultyDto & {
   phone: string | null;
   email: string | null;
   intro: string | null;
+  intro_en?: string | null;
   research_interest: string | null;
+  /** Publications 제목 대신 쓸 이름 — "Exhibitions & Publications" */
+  publications_title?: string | null;
+  /** Works 제목 대신 쓸 이름 — "Exhibitions & Works" */
+  works_title?: string | null;
   /** 배열로 오거나 record_type 별로 묶여 올 수 있음 — 둘 다 처리 */
   records: FacultyRecordDto[] | Partial<Record<RecordType, Omit<FacultyRecordDto, "record_type">[]>>;
 };
